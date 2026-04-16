@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <style>
+        /* Define theme variables */
+        :root {
+            --background-color: #edeff5;
+            --gradient-start: rgba(120, 4, 4, 0.1);
+            --gradient-end: rgb(0, 106, 255);
+            --login-bg-color: white;
+            --button-color: rgb(51, 118, 211);
+            --text-color: #333;
+            --font-family: Arial, Helvetica, sans-serif;
+            --border-radius: 15px;
+        }
+
+        /* General page styles */
+        body {
+            font-family: var(--font-family);
+            background-color: transparent;
+            background-image:url('pu24.jpg');
+            background-size: 120%;
+            background-position: bottom center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .above{
+        width:100%;
+        height:55%;
+        border: none;
+        position: fixed;
+        left: 50%; transform: translate(-50%, -50%);
+        background-image: linear-gradient(to right, rgba(120, 4, 4, 0.1), rgb(0, 106, 255));
+      }
+
+
+        /* Login container */
+        .login {
+            width: 525px;
+            height: 420px;
+            border-radius: var(--border-radius);
+            background-color: var(--login-bg-color);
+            background-image:url('presuniv.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            animation: example 2.5s ease-out 1;
+        }
+        
+        .login::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: var(--border-radius);
+    pointer-events: none;
+        }
+
+        /* Keyframes for login animation */
+        @keyframes example {
+            0% {
+                top: 0%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0.35;
+            }
+            50% {
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 1;
+            }
+        }
+
+        /* Title text style */
+        .login h1 {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 35px;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        /* Info section style */
+        .info {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 330px;
+            text-align: center;
+            font-size: 15px;
+            color: var(--text-color);
+        }
+
+        /* Input styles */
+        input[type="text"], input[type="password"] {
+            width: 270px;
+            height: 45px;
+            background-color: var(--input-bg-color);
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        /* Icon styles inside input fields */
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 5%;
+            width: 35px;
+            height: 35px;
+        }
+
+        /* Button style */
+        button {
+            position: absolute;
+            top: 85%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 335px;
+            height: 50px;
+            text-align: center;
+            border-radius: 35px;
+            background-color: var(--button-color);
+            color: white;
+            border: 0;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4a8bf9;
+        }
+
+        /* Label for input fields */
+        .input-label {
+            position: absolute;
+            top: -25px;
+            left: 10%;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+    <script src="js/jquery.min.js"></script>
+        <script>
+            $(function() {
+                $(".user, .pass").focus(function() {
+                    $(this).css({ opacity: 0.8, backgroundColor: "#D3D3D3" });
+                }).blur(function() {
+                    $(this).css({ backgroundColor: "" });
+                });
+            
+                function loginUser() {
+                    const user = $("#username").val().trim();
+                    const pass1 = $("#pass").val().trim();
+            
+                    if (!user) {
+                        alert("Please fill out your username!");
+                        $("#username").focus();
+                        return;
+                    }
+            
+                    if (!pass1) {
+                        alert("Please fill out your password!");
+                        $("#pass").focus();
+                        return;
+                    }
+            
+                    $.ajax({
+                        url: 'login.php',
+                        type: 'POST',
+                        data: { username: user, password: pass1 },
+                        success: function(response) {
+                            if (response === 'success') {
+                                alert("Success! Logging in...");
+                                window.location.href = "index.php";
+                            } else {
+                                alert("Login failed! Please check your credentials.");
+                            }
+                        },
+                        error: function(xhr) {
+                            alert("Error: " + xhr.statusText);
+                        }
+                    });
+                }
+            
+                $(".btn").click(loginUser); // Click event for login button
+            
+                // Listen for "Enter" key on username & password input fields
+                $(".user, .pass").keypress(function(event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault(); // Prevent accidental form submission
+                        loginUser();
+                    }
+                });
+            });
+        </script>
+    </head>
+    <body>
+        <div class="above"></div>
+        <div class="login" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 525px; height: 420px; border-radius: 15px; background-color:white; font-family:Arial, Helvetica, sans-serif; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.5), 0 10px 20px 0 rgba(0, 0, 0, 0.35);">
+            <div class="info" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 475px; height: 350px;">
+                <h1 style="position: absolute; top: 5%; left: 50%; transform: translate(-50%, -50%); font-size: 35px; color: white;">Welcome </h1>
+                <div style="position: absolute; top: 25%; left: 48%; transform: translate(-50%, -50%); width:330px;font-size: 15px;color:white;">
+                    <br><br><br>Please login with the username and password provided.
+                    <img src="profile.png" width="35px" height="35px" style="position: absolute; top: 103%; left: 5%; transform: translate(-50%, -50%);">
+                    <input type="text" class="user" id="username" name="username" placeholder="Input your username" style="position: absolute; top: 105%; left: 58%; transform: translate(-50%, -50%); width: 270px; height: 45px; color:rgb(0, 208, 255)" required>
+                    <div style="position: absolute; top: 90%; left: 26.5%; transform: translate(-50%, -50%); font-size: 12px; font-weight:bold">Username</div>
+                    <br><br><br><img src="pass.png" width="35px" height="35px" style="position: absolute; top: 163%; left: 5%; transform: translate(-50%, -50%);">
+                    <input type="password" class="pass" id="pass" name="password" placeholder="Input your password" style="position: absolute; top: 165%; left: 58%; transform: translate(-50%, -50%); width:270px; height: 45px; color:rgb(254, 11, 11)" required>
+                    <div style="position: absolute; top: 150%; left: 26.5%; transform: translate(-50%, -50%);font-size: 12px;font-weight:bold">Password</div>
+                </div>
+                <button type="button" class="btn" style="width: 335px; height: 50px; text-align:center; border-radius: 35px; background-color: rgb(51, 118, 211); color: white; border:0px;">
+                    Login
+                </button>
+            </div>
+            
+            <div style="position: absolute; top: 93%; left: 50%; transform: translateX(-50%); font-size: 14px;">
+                <a href="register.html" style="color: rgb(236, 238, 240); text-decoration: none; font-weight: bold;">Don't have an account? Register here</a>
+            </div>
+        </div>
+    </body>
+    </html>

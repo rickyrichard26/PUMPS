@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            background-image: url('pu24.jpg');
+            background-size: 120%;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .register-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 450px;
+        }
+        .register-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .register-form label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        .register-form input {
+            width: 97%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .register-form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1543dd;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .register-form button:hover {
+            background-color: #0d52e9;
+        }
+        .register-form .login-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .register-form .login-link a {
+            color: #1635e6;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-form">
+        <h2>Make an account</h2>
+        <form action="submit_registration.php" method="post">
+            <label for="fullname"><strong>Full Name</strong></label>
+            <input type="text" id="fullname" name="fullname" required placeholder="Input your full name">
+    
+            <label for="email"><strong>Email</strong></label>
+            <input type="email" id="email" name="email" required placeholder="Input your email">
+    
+            <label for="password"><strong>Password</strong></label>
+            <input type="password" id="password" name="password" required placeholder="Input your password" onkeyup="validatePassword(); showConfirmPassword()">
+            
+            <ul id="password-rules">
+                <li id="length" class="invalid">❌ Password must be at least 8 characters long</li>
+                <li id="uppercase" class="invalid">❌ Include at least one uppercase letter</li>
+                <li id="lowercase" class="invalid">❌ Include at least one lowercase letter</li>
+                <li id="number" class="invalid">❌ Include at least one number</li>
+                <li id="special" class="invalid">❌ Include at least one special character (excluding `;`)</li>
+            </ul>
+    
+            <div id="confirm-password-container" style="display: none;">
+                <label for="confirm-password"><strong>Confirm Password</strong></label>
+                <input type="password" id="confirm-password" name="confirm-password" required placeholder="Confirm your password" onkeyup="checkMatch()">
+                <small id="match-message" class="invalid">❌ Passwords do not match</small>
+            </div>
+    
+            <button type="submit">Register</button>
+        </form>
+    </div>
+    
+    <style>
+        .valid {
+            color: green;
+            font-weight: bold;
+        }
+    
+        .invalid {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+    
+    <script>
+    function validatePassword() {
+        let password = document.getElementById("password").value;
+    
+        updateRule("length", password.length >= 8, "Password must be at least 8 characters long");
+        updateRule("uppercase", /[A-Z]/.test(password), "Include at least one uppercase letter");
+        updateRule("lowercase", /[a-z]/.test(password), "Include at least one lowercase letter");
+        updateRule("number", /\d/.test(password), "Include at least one number");
+        updateRule("special", /[!@#$%^&*()_+=[\]{}|:\"'<>,.?/]/.test(password), "Include at least one special character (excluding `;`)");
+    
+        // Also check confirm password validity in case it was already filled
+        checkMatch();
+    }
+    
+    function updateRule(elementId, isValid, message) {
+        let element = document.getElementById(elementId);
+        element.textContent = (isValid ? "✅ " : "❌ ") + message;
+        element.className = isValid ? "valid" : "invalid";
+    }
+    
+    function checkMatch() {
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirm-password").value;
+        let message = document.getElementById("match-message");
+    
+        if (confirmPassword === "") {
+            message.textContent = "";
+        } else if (password === confirmPassword) {
+            message.textContent = "✅ Passwords match";
+            message.className = "valid";
+        } else {
+            message.textContent = "❌ Passwords do not match";
+            message.className = "invalid";
+        }
+    }
+    
+    // Function to show the Confirm Password field when the user starts typing
+    function showConfirmPassword() {
+        let password = document.getElementById("password").value;
+        let confirmPasswordContainer = document.getElementById("confirm-password-container");
+    
+        if (password.length > 0) {
+            confirmPasswordContainer.style.display = "block";
+        } else {
+            confirmPasswordContainer.style.display = "none";
+        }
+    }
+    </script>
+</body>
+</html>

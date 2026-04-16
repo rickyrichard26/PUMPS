@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUMPS - President University Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: repeating-linear-gradient(
+        90deg, 
+        rgba(240, 248, 255, 0.6) 0px,   
+        rgba(240, 248, 255, 0.6) 80px,  
+        rgba(173, 216, 230, 0.4) 80px,  
+        rgba(173, 216, 230, 0.4) 160px  
+       );
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar {
+
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(200, 230, 255, 0.9));
+            position: relative;
+            z-index: 10;
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 92% 95%, 84% 80%, 76% 95%, 68% 80%, 60% 95%, 52% 80%, 44% 95%, 36% 80%, 28% 95%, 20% 80%, 12% 95%, 4% 80%, 0 95%);
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2); 
+        }
+
+        .logo-img {
+            width: 180px;
+            height: auto;
+        }
+
+        .navbar-nav {
+            list-style: none;
+            display: flex;
+            gap: 65px;
+        }
+        
+        .navbar-nav .nav-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+
+        .nav-item a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            text-align: center;
+            opacity: 0; 
+            transform: translateY(20px); 
+            animation: fadeIn 1s ease-out forwards; 
+        }
+
+        @keyframes fadeIn {
+            from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+           to {
+           opacity: 1;
+           transform: translateY(0);
+          }
+        }
+
+        .hero-content {
+            max-width: 600px;
+            text-align: left; 
+            animation: slideIn 1s ease-out forwards;
+            padding-left: 20px;
+        }
+
+
+        @keyframes slideIn {
+           from {
+           opacity: 0;
+           transform: translateX(50px);
+         }
+           to {
+           opacity: 1;
+           transform: translateX(0);
+         }
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .input-group input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px 0 0 5px;
+            flex: 1;
+        }
+
+        .create {
+            background-color: #7f9eb2;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            transition: all 0.3s ease-in-out;
+            transition: transform 0.4s ease-in-out;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .hero-image img:hover {
+           filter: blur(3px) brightness(1.2);
+           transform: scale(1.05);
+        }
+
+        @keyframes floating {
+           0% { transform: translateY(0); }
+           50% { transform: translateY(-10px); }
+           100% { transform: translateY(0); }
+        }
+        
+        .wave-top, .wave-bottom {
+            width: 100%;
+            position: relative;
+            padding: 5px;
+           
+           
+            
+        } 
+
+
+        .wave-top svg, .wave-bottom svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+     
+        .content {
+            padding: 100px 20px;
+            background-color: #f3f9fc;
+            text-align: center;
+            padding-top: 10px;
+
+        }
+
+        .section-title {
+           font-size: 32px;
+           font-weight: bold;
+           color: #000;
+           border-top: 4px dashed rgb(131, 162, 203);
+           border-bottom: 4px dashed rgb(131, 162, 203);
+           padding: 10px 0;
+           display: inline-block;
+           margin-bottom: 20px;
+        }
+
+
+.section-description {
+    font-size: 16px;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    padding: 20px;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+.feature {
+    text-align: center;
+    max-width: 250px;
+    flex: 1 1 300px;
+    margin-top: -20px;
+    background: rgba(173, 216, 230, 0.4); 
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(173, 216, 230, 0.5);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+
+.feature.show {
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 0 15px rgba(173, 216, 230, 0.6);
+    animation: floating 3s infinite ease-in-out; 
+}
+
+
+.feature:hover {
+    background: rgba(173, 216, 230, 0.5); 
+    transform: translateY(-5px);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+
+
+
+
+.feature img {
+    width: 50px; 
+    height: auto;
+    margin-bottom: 10px;
+    display: block; 
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.feature h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+}
+
+
+.feature p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+        
+        
+        footer {
+            background-color: #e6f2fa;
+            color: black;
+            padding: 10px;
+            margin-top: 20px;
+            
+        }
+
+        
+        
+        @media screen and (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .input-group {
+                justify-content: center;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column !important;
+                text-align: center;
+                align-items: center;
+                padding: 10px 0;
+            }
+            .navbar-nav {
+                flex-direction: row;
+                gap: 10px;
+                padding: 0;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap; 
+            }
+            .wave-container {
+                height: 100px;
+            }
+
+            .nav-item {
+                text-align: center;
+                flex: 1;
+                max-width: 25%;
+    }
+
+    .nav-item a {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        
+    }
+        }
+
+        @media screen and (max-width: 480px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+            .input-group input {
+                width: 70%;
+            }
+            .create {
+                width: 30%;
+            }
+        }
+
+        @media (max-width: 768px) { 
+    .feature {
+        margin: 10px auto; 
+        max-width: 90%; 
+    }
+    
+    .features-container {
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        gap: 15px; 
+    }
+}
+
+@media (max-width: 600px) {
+  .hero-gallery img {
+    width: calc(50% - 5px);
+  }
+}
+
+.carousel {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.hero-slide {
+  min-width: 100%;
+  transition: transform 0.5s ease-in-out;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px;
+  box-sizing: border-box;
+  
+}
+
+.carousel-buttons {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.carousel-buttons button {
+  background: linear-gradient(to bottom, #ffffff, #add8e6);
+  color: black;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 20px;
+  border-radius: 5px;
+}
+
+.hero-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  flex-wrap: wrap;  
+}
+
+.image-container {
+  width: calc(25% - 7.5px);
+  text-align: center;
+  position: relative;
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-container:hover img {
+  transform: scale(1.1);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+
+.image-container p {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <img src="PUMPS.jpg" class="logo-img"/>
+        <ul class="navbar-nav">
+            <li class="nav-item"><a href="register.html">Sign Up</a></li>
+            <li class="nav-item"><a href="login.form.html">Login</a></li>
+        </ul>
+
+    </nav>
+    
+    <section class="carousel">
+        <div class="hero-slide">
+          <div class="hero-content">
+            <h1>Powering Student Marketplace</h1>
+            <p>Create an instant online shop to sell food, drinks, snacks, and more within PUMPS.</p>
+            <div class="input-group">
+              <a href="login.form.html" class="create">Join Us Now</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img src="page1.png" alt="Marketplace Mockup">
+          </div>
+        </div>
+      
+        <div class="hero-slide">
+            <div class="hero-gallery">
+                <div class="image-container">
+                    <img src="img1.png" alt="Image 1">
+                    <p>Food</p>
+                </div>
+                <div class="image-container">
+                    <img src="img2.png" alt="Image 2">
+                    <p>Make Up</p>
+                </div>
+                <div class="image-container">
+                    <img src="img3.png" alt="Image 3">
+                    <p>Gifts</p>
+                </div>
+                <div class="image-container">
+                    <img src="img4.png" alt="Image 4">
+                    <p>Fashion</p>
+                </div>
+            </div>
+        </div>
+      
+        <div class="hero-slide">
+            <div class="hero-image">
+                <img src="page3.png" alt="Marketplace Mockup">
+              </div>
+          <div class="hero-content">
+            <h1>Turn Your Ideas Into Income With PUMPS!</h1>
+            <div class="input-group">
+              <a href="login.form.html" class="create">Explore Now</a>
+            </div>
+        </div>
+        
+      </div>
+    
+          
+      
+        <div class="carousel-buttons">
+          <button onclick="prevSlide()">❮</button>
+          <button onclick="nextSlide()">❯</button>
+        </div>
+      </section>
+      
+    
+  
+        <div class="wave-top">
+            <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                       <path fill="#f3f9fc" fill-opacity="1" stroke=" #def2fc" stroke-width="1" 
+                       d="M0,256L11.4,229.3C22.9,203,46,149,69,112C91.4,75,114,53,137,42.7C160,32,183,32,206,69.3C228.6,107,251,181,274,192C297.1,203,320,149,343,160C365.7,171,389,245,411,229.3C434.3,213,457,107,480,64C502.9,21,526,43,549,85.3C571.4,128,594,192,617,218.7C640,245,663,235,686,197.3C708.6,160,731,96,754,85.3C777.1,75,800,117,823,154.7C845.7,192,869,224,891,213.3C914.3,203,937,149,960,122.7C982.9,96,1006,96,1029,96C1051.4,96,1074,96,1097,117.3C1120,139,1143,181,1166,181.3C1188.6,181,1211,139,1234,138.7C1257.1,139,1280,181,1303,181.3C1325.7,181,1349,139,1371,106.7C1394.3,75,1417,53,1429,42.7L1440,32V320H0Z"></path>
+            </svg>
+            <div class="content">
+                <h1 class="section-title">Why Choose PUMPS?</h1>
+                <p class="section-description">
+                    Discover the incredible benefits that come with using our platform and take your selling game to new heights. 
+                    We're not just a marketplace; we're a community!
+                </p>
+                
+                <div class="feature-container"> 
+                    <div class="feature">
+                        <img src="icon1.png" alt="Icon 1">
+                        <h3>User-Friendly Interface</h3>
+                        <p>Navigate effortlessly through our intuitive design, making buying and selling a breeze!</p>
+                    </div>
+            
+                    <div class="feature">
+                        <img src="icon2.png" alt="Icon 2">
+                        <h3>Community Connection</h3>
+                        <p>Engage with fellow students and build valuable connections within your university ecosystem.</p>
+                    </div>
+            
+                    <div class="feature">
+                        <img src="icon3.png" alt="Icon 3">
+                        <h3>Instant Access to Buyers</h3>
+                        <p>Reach your target audience instantly and watch your products fly off the virtual shelves!</p>
+                    </div>
+                </div>
+            </div>
+            
+            
+               
+        </div>
+        
+    
+        <footer>
+            <p>&copy; 2024-2025 PUMPS. All rights reserved.</p>
+        </footer>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+    const features = document.querySelectorAll(".feature");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add("show");
+                }, index * 300); 
+            }
+        });
+    }, { threshold: 0.3 });
+
+    features.forEach(feature => observer.observe(feature));
+});
+
+
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+
+function showSlide(index) {
+  const carousel = document.querySelector('.carousel');
+  const offset = -index * 100;
+  slides.forEach(slide => {
+    slide.style.transform = `translateX(${offset}%)`;
+  });
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % slides.length;
+  showSlide(currentSlide);
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  showSlide(currentSlide);
+}
+
+// Initial display
+showSlide(currentSlide);
+        </script>
+</body>
+</html>

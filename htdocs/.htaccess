@@ -1,0 +1,13 @@
+<Files "chat.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+<Files "fetch_recent_chats.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+RewriteEngine On
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^(.*)$ https://echox.iceiy.com/$1 [R,L]
